@@ -1,5 +1,5 @@
 -- ============================================================
---  schema-mysql.sql  —  Laboratory 12 / Proiect Etapa II
+--  schema-mysql.sql  —  LaboraPtory 12 / roiect Etapa II
 --  Compatibil cu: MySQL 8.x, MariaDB 10.x
 --  Rulare: mysql -u root -p paoj_lab12 < schema-mysql.sql
 -- ============================================================
