@@ -36,15 +36,20 @@ public class DatabaseConnection {
         this.connection = DriverManager.getConnection(url, user, password);
     }
 
-    public static DatabaseConnection getInstance() throws IOException, SQLException {
-        if (instance == null) {
+    public static synchronized DatabaseConnection getInstance() throws IOException, SQLException {
+        if (instance == null || instance.connection.isClosed()) {
             instance = new DatabaseConnection();
         }
         return instance;
     }
-
     public Connection getConnection() {
         return connection;
+    }
+
+    public void close() throws SQLException {
+        if (connection != null && !connection.isClosed()) {
+            connection.close();
+        }
     }
 }
 
